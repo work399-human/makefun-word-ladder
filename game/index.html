@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LADDER UP! — the one-letter word ladder game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-cell"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+    <div class="hud-cell"><span class="hud-label">LEVEL</span><span id="hud-level">1</span></div>
+    <div class="hud-cell"><span class="hud-label">STREAK</span><span id="hud-streak">0</span></div>
+    <div class="hud-cell time"><span class="hud-label">TIME</span><span id="hud-time">60</span></div>
+  </header>
+
+  <div id="timebar"><div id="timefill"></div></div>
+
+  <main id="stage">
+    <!-- Title screen -->
+    <section id="screen-title" class="screen">
+      <h1>LADDER UP!</h1>
+      <p class="tagline">Change <b>one letter</b> at a time.<br>Climb from the bottom word to the top word.</p>
+      <div class="mini-ladder" aria-hidden="true">
+        <div class="mini-rung gold">D<span class="gold-letter">O</span>G</div>
+        <div class="mini-rung">COG</div>
+        <div class="mini-rung">COT</div>
+        <div class="mini-rung">CAT</div>
+      </div>
+      <p class="howto">Type a word, press <kbd>Enter</kbd>. One letter different, real word, and it must
+      hold the <span class="gold-letter">gold letter</span> on gold rungs. Every climb scores and adds time.</p>
+      <button id="btn-start" class="big-btn">▶ &nbsp;START CLIMBING</button>
+      <p class="hint">Keyboard: type + Enter &nbsp;·&nbsp; <kbd>R</kbd> restart &nbsp;·&nbsp; <kbd>M</kbd> sound on/off</p>
+    </section>
+
+    <!-- Play screen -->
+    <section id="screen-play" class="screen hidden">
+      <div id="target-row">
+        <span class="target-label">CLIMB TO</span>
+        <span id="target-word" class="word-box target">DOG</span>
+        <span id="rung-progress">rung 0 / 3</span>
+      </div>
+      <ol id="ladder" reversed></ol>
+      <div id="input-row">
+        <input id="guess" type="text" autocomplete="off" autocapitalize="characters"
+               spellcheck="false" maxlength="5" placeholder="TYPE A WORD" aria-label="Your next word">
+        <button id="btn-climb" class="big-btn">CLIMB ⏎</button>
+      </div>
+      <div id="keys"></div>
+      <p id="message" role="status">Change one letter to climb.</p>
+      <p id="gold-note" class="hidden">★ Gold rung: your word must contain <b id="gold-letter">O</b></p>
+    </section>
+
+    <!-- Level clear screen -->
+    <section id="screen-clear" class="screen hidden">
+      <h2>🎉 LEVEL CLEAR!</h2>
+      <p id="clear-line">You climbed CAT → DOG in 3 rungs.</p>
+      <p class="score-line">Time bonus <b id="clear-bonus">+0</b> &nbsp;·&nbsp; Total <b id="clear-total">0</b></p>
+      <button id="btn-next" class="big-btn">NEXT LEVEL ▶</button>
+    </section>
+
+    <!-- Game over screen -->
+    <section id="screen-over" class="screen hidden">
+      <h2>⏰ TIME'S UP!</h2>
+      <p id="over-line">You reached rung 2 of 3 on level 1.</p>
+      <p class="score-line">Final score <b id="over-score">0</b> &nbsp;·&nbsp; Best streak <b id="over-streak">0</b></p>
+      <p id="over-best" class="best-line"></p>
+      <button id="btn-again" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+    </section>
+  </main>
+
+  <footer id="foot">LADDER UP! · a one-letter word ladder · words by hand, no network needed</footer>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
